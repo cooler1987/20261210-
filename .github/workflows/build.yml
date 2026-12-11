@@ -21,21 +21,26 @@ jobs:
       - name: Compile
         shell: cmd
         run: |
-          cl /nologo /std:c++17 /O2 /MT /EHsc /DUNICODE /D_UNICODE /DWIN32 /D_WINDOWS main.cpp /Fe:TTSReader.exe /link /SUBSYSTEM:WINDOWS user32.lib gdi32.lib comctl32.lib comdlg32.lib shell32.lib ole32.lib winhttp.lib winmm.lib mfplat.lib mfreadwrite.lib mfuuid.lib shlwapi.lib
+          cl /nologo /utf-8 /std:c++17 /O2 /MT /EHsc /DUNICODE /D_UNICODE /DWIN32 /D_WINDOWS main.cpp /Fe:TTSReader.exe /link /SUBSYSTEM:WINDOWS user32.lib gdi32.lib comctl32.lib comdlg32.lib shell32.lib ole32.lib winhttp.lib winmm.lib mfplat.lib mfreadwrite.lib mfuuid.lib shlwapi.lib
 
-      - name: Package portable zip
+      - name: Prepare package
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force -Path pkg | Out-Null
           Copy-Item TTSReader.exe pkg/
-          Copy-Item README.md pkg/
-          Compress-Archive -Path pkg/* -DestinationPath TTSReader-win-x64.zip -Force
+          if (Test-Path README.md) { Copy-Item README.md pkg/ }
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
           name: TTSReader-win-x64
-          path: TTSReader-win-x64.zip
+          path: pkg/*
+          if-no-files-found: error
+
+      - name: Package zip for release
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: pwsh
+        run: Compress-Archive -Path pkg/* -DestinationPath TTSReader-win-x64.zip -Force
 
       - name: Release
         if: startsWith(github.ref, 'refs/tags/')
