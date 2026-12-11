@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 // common.h - 基础工具 / JSON / 配置 / 日志（TTS阅读器，纯原生零依赖）
 #include <windows.h>
 #include <shlwapi.h>

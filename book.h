@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 // book.h - TXT/MD/EPUB 解析、编码检测、分章、搜索、分句（含迷你ZIP+inflate）
 #include "common.h"
 #include <regex>

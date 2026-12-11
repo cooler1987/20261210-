@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 // tts.h - FishAudio/自定义HTTP引擎、RAM预读队列、MP3/WAV解码、waveOut播放
 #include "common.h"
 #include "book.h"

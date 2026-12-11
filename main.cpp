@@ -1,4 +1,4 @@
-// main.cpp - TTS阅读器 主程序（纯原生Win32，浅色简洁，绿色便携）
+﻿// main.cpp - TTS阅读器 主程序（纯原生Win32，浅色简洁，绿色便携）
 #include "common.h"
 #include "book.h"
 #include "tts.h"
