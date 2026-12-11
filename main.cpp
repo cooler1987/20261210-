@@ -18,7 +18,7 @@
 #define IDC_IMPORT      1001
 #define IDC_DELETE      1002
 #define IDC_SETTINGS    1003
-#define IDC_HELP        1004
+#define IDC_APP_HELP        1004
 #define IDC_MODE_SHELF  1010
 #define IDC_MODE_TOC    1011
 #define IDC_MODE_SEARCH 1012
@@ -237,7 +237,7 @@ static void Layout(){
     MoveWindow(g_hMain?GetDlgItem(g_hMain,IDC_IMPORT):nullptr,x,y,80,bh,TRUE); x+=88;
     MoveWindow(GetDlgItem(g_hMain,IDC_DELETE),x,y,80,bh,TRUE); x+=88;
     MoveWindow(GetDlgItem(g_hMain,IDC_SETTINGS),x,y,80,bh,TRUE); x+=88;
-    MoveWindow(GetDlgItem(g_hMain,IDC_HELP),x,y,60,bh,TRUE);
+    MoveWindow(GetDlgItem(g_hMain,IDC_APP_HELP),x,y,60,bh,TRUE);
     int leftW=240,top=46,barTop=H-118,bottom=barTop-6;
     int mw=(leftW-4)/3;
     MoveWindow(g_hModeShelf,pad,top,mw,26,TRUE);
@@ -627,7 +627,7 @@ static LRESULT CALLBACK MainProc(HWND h,UINT m,WPARAM w,LPARAM l){
         Ctl(h,L"BUTTON",L"导入",0,IDC_IMPORT,0,0,80,30);
         Ctl(h,L"BUTTON",L"删除",0,IDC_DELETE,0,0,80,30);
         Ctl(h,L"BUTTON",L"设置",0,IDC_SETTINGS,0,0,80,30);
-        Ctl(h,L"BUTTON",L"帮助",0,IDC_HELP,0,0,60,30);
+        Ctl(h,L"BUTTON",L"帮助",0,IDC_APP_HELP,0,0,60,30);
         g_hModeShelf=Ctl(h,L"BUTTON",L"书架",0,IDC_MODE_SHELF,0,0,78,26);
         g_hModeToc=Ctl(h,L"BUTTON",L"目录",0,IDC_MODE_TOC,0,0,78,26);
         g_hModeSearch=Ctl(h,L"BUTTON",L"搜索",0,IDC_MODE_SEARCH,0,0,78,26);
@@ -697,7 +697,7 @@ static LRESULT CALLBACK MainProc(HWND h,UINT m,WPARAM w,LPARAM l){
         }
         case IDC_DELETE: DeleteSelectedBook(); return 0;
         case IDC_SETTINGS: CreateSettings(); return 0;
-        case IDC_HELP: ShowHelp(); return 0;
+        case IDC_APP_HELP: ShowHelp(); return 0;
         case IDC_MODE_SHELF: SetLeftMode(0); return 0;
         case IDC_MODE_TOC: SetLeftMode(1); return 0;
         case IDC_MODE_SEARCH: SetLeftMode(2); SetFocus(g_hSearchEdit); return 0;

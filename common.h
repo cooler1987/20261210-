@@ -18,12 +18,13 @@
 #include <cstdio>
 #include <cstring>
 #include <cwctype>
+#include <cmath>
 #include <stdexcept>
 
 #pragma comment(lib,"shlwapi.lib")
 
-static std::wstring W2U(const std::wstring& w){
-    if(w.empty()) return "";
+static std::string W2U(const std::wstring& w){
+    if(w.empty()) return std::string();
     int n=WideCharToMultiByte(CP_UTF8,0,w.c_str(),(int)w.size(),nullptr,0,nullptr,nullptr);
     std::string s(n,0); WideCharToMultiByte(CP_UTF8,0,w.c_str(),(int)w.size(),&s[0],n,nullptr,nullptr); return s;
 }

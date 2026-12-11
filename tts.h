@@ -133,7 +133,7 @@ static void FetchSpeech(const std::wstring& text,std::vector<uint8_t>& out,std::
             JValue v=JParser(js).parse();
             const JValue* cur=&v;
             std::wstringstream ps(respPath); std::wstring seg;
-            while(std::getline(ps,seg,'.')){
+            while(std::getline(ps,seg,L'.')){
                 cur=cur->Find(seg.c_str());
                 if(!cur)throw std::runtime_error("path");
             }
@@ -206,7 +206,7 @@ static bool DecodeMp3MF(const std::vector<uint8_t>& in,PCM& out,std::wstring& er
         DWORD flags=0; IMFSample* smp=nullptr;
         hr=rd->ReadSample(MF_SOURCE_READER_FIRST_AUDIO_STREAM,0,nullptr,&flags,nullptr,&smp);
         if(FAILED(hr)){ if(smp)smp->Release(); break; }
-        if(flags&MF_SOURCE_READERF_ENDTOSTREAM){ if(smp)smp->Release(); break; }
+        if(flags&MF_SOURCE_READERF_ENDOFSTREAM){ if(smp)smp->Release(); break; }
         if(!smp)continue;
         IMFMediaBuffer* buf=nullptr;
         if(SUCCEEDED(smp->ConvertToContiguousBuffer(&buf))&&buf){
